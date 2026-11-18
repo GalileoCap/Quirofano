@@ -70,6 +70,8 @@ Solo se deploya cuando el dueño lo pide, con la skill `deploy` (`.claude/skills
 
 `src/merge.ts`. El calendar manda sobre qué cirugías hay cada día y la agenda aporta los datos. Se cruza por HC (la descripción del evento la trae) y, si no, por nombre (tolera orden distinto y nombres incompletos), prefiriendo la fila con la misma fecha y, a igual puntaje, la carga más reciente. De una fila de otra fecha se toman solo nombre, HC, teléfono, contacto y DNI, porque puede ser otra cirugía de la misma persona (`A4`, de otra fecha solo la persona). El detalle ofrece "Usar los datos de la agenda del …". La misma cirugía en dos calendarios cuenta una vez. Lo que está en la agenda con fecha de la semana pero no en el calendar entra igual al checklist, y lo que está en el calendar y no en la agenda también. Estar en una sola fuente no es una diferencia ni se marca: el chip de origen ("Agenda L95" sin "+ Calendar") ya lo dice. Sin calendar para esas fechas se usa solo la agenda. "Sin incluir" queda para lo suspendido y lo que se sacó a mano. Todo lo que no se pudo cruzar bien se avisa en la fila, no se esconde.
 
+Una regla del cruce nueva o cambiada (a quién va cada fila, qué se excluye, qué se avisa) se prueba contra los archivos de `samples/`, se explica lo que no es obvio y se muestra en pantalla antes de dar el trabajo por cerrado. El dueño da el visto bueno sobre la regla, y una corrección suya va en un commit nuevo.
+
 ### A mano, horario, exportación y rango
 
 - A mano (`src/store.ts`): PREQUI, HC, notas, quirófano y quiró día, más cualquier corrección de campo, orden, filas sacadas o agregadas. Se guardan por clave de fila (`fecha|HC`), así sobreviven a volver a cargar la agenda.
